@@ -10,8 +10,11 @@ source.dir = .
 source.include_exts = py,png
 source.exclude_dirs = bin,.buildozer,.github
 
-# python3 + kivy para la interfaz; openssl y certifi para descargar de juegosonce.es (https)
-requirements = python3,kivy==2.3.1,openssl,certifi
+# python3 + kivy para la interfaz; openssl y certifi para descargar de juegosonce.es (https).
+# Igual que en Cripto Señales (que sí compila): kivy arrastra «requests» y con él charset_normalizer;
+# se fija la 3.3.2 (solo Python) porque las nuevas traen un paquete para Android que la
+# herramienta no sabe instalar y el APK falla al final.
+requirements = python3,kivy==2.3.1,sqlite3,openssl,certifi,pyjnius,charset_normalizer==3.3.2
 
 icon.filename = %(source.dir)s/icon.png
 presplash.filename = %(source.dir)s/icon.png
