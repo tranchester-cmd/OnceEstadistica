@@ -1,0 +1,28 @@
+ONCE Estadística para Android
+Autor: Luis Tranche Casado
+
+Esta carpeta es la app Android. Hace los mismos cálculos que el programa del ordenador:
+  main.py             pantallas táctiles (Kivy): inicio, pegar resultados, bombo de bolas y valor esperado
+  nucleo_once.py      descarga de juegosonce.es y estadística por posición (sacado del escritorio)
+  aprendizaje_once.py módulo de IA (copia exacta del escritorio)
+  valor_calc.py       cálculo del valor esperado (sacado de valor.py)
+  icon.png            icono
+  buildozer.spec      configuración del APK
+  workflow_github.yml proceso que crea el APK en GitHub
+
+CREAR EL APK CON GITHUB (gratis)
+1. En https://github.com: "+" → "New repository", nombre onceestadistica → "Create repository".
+2. "uploading an existing file": arrastra todos los archivos de esta carpeta (menos __pycache__)
+   → "Commit changes".
+3. Pestaña "Actions" → "set up a workflow yourself" → borra lo que aparece, pega el contenido de
+   workflow_github.yml → "Commit changes". Arranca solo; la primera vez tarda 20-40 minutos.
+4. Al terminar (tic verde) entra en la ejecución y descarga "ONCEEstadistica-apk" (Artifacts):
+   es un .zip con el .apk dentro.
+
+INSTALARLO
+- Pasa el .apk al móvil y ábrelo; Android pedirá permitir "instalar aplicaciones desconocidas".
+- Para actualizar, instala el APK nuevo encima: se conservan los sorteos y lo aprendido.
+
+A TENER EN CUENTA
+- La primera vez descarga todo el histórico desde 1996 (unos minutos); después solo lo nuevo.
+- Los datos del móvil van aparte de los del ordenador.
