@@ -236,7 +236,7 @@ class HomeScreen(Screen):
         clear.bind(on_release=lambda *a: self.ask_clear(clear))
         box.add_widget(clear)
         box.add_widget(Txt("Autor: Luis Tranche Casado", 11, MUTED, "right"))
-        self.pos = None
+        self.stats = None
 
     def ask_clear(self, btn):
         if btn.text.startswith("¿"):
@@ -252,9 +252,9 @@ class HomeScreen(Screen):
             self.app.set_game(k)
 
     def cell_info(self, d, p):
-        if not self.pos:
+        if not self.stats:
             return
-        x = self.pos[p]
+        x = self.stats[p]
         ago = x["ago"][d]
         when = "nunca ha salido" if ago is None else f"última vez hace {ago} sorteo{'s' if ago != 1 else ''}"
         self.cell_msg.text = f"Cifra [b]{d}[/b] en la {p + 1}ª posición: {x['counts'][d]} veces · {when}"
@@ -704,6 +704,22 @@ class OnceApp(App):
     title = "ONCE Estadística"
 
     def build(self):
+        try:
+            return self._build()
+        except Exception:
+            import traceback
+            err = traceback.format_exc()
+            try:
+                (Path(self.user_data_dir) / "error.txt").write_text(err, encoding="utf-8")
+            except OSError:
+                pass
+            sv, box = scroller()
+            box.add_widget(Txt("[b]ONCE Estadística no ha podido arrancar[/b]\nManda una foto de esta pantalla:", 15,
+                               "#ff6b6b"))
+            box.add_widget(Txt(err.replace("[", "(").replace("]", ")"), 11))
+            return sv
+
+    def _build(self):
         self.data_dir = self.user_data_dir
         self.cfg_file = Path(self.data_dir) / "ajustes.json"
         try:
@@ -765,7 +781,7 @@ class OnceApp(App):
         h = self.home
         draws = self.store.draws
         total, pos = N.analyze(draws)
-        h.pos = pos if total else None
+        h.stats = pos if total else None
         dated = [d for d, _ in draws if d]
         span = f" · del {fmt(dated[0])} al {fmt(dated[-1])}" if dated else ""
         h.info.text = f"{prefix}{total} sorteos guardados{span}"
