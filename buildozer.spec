@@ -4,7 +4,7 @@
 title = ONCE Estadística
 package.name = onceestadistica
 package.domain = es.luistranche
-version = 1.0
+version = 1.1
 
 source.dir = .
 source.include_exts = py,png
